@@ -22,7 +22,7 @@ function show(x,i){var mm=document.getElementById("mmedia");mm.className="m-medi
  var th=document.getElementById("mthumbs");th.innerHTML="";
  if(x.imgs&&x.imgs.length>1)x.imgs.forEach(function(m,j){var b=document.createElement("button");b.className=j===i?"on":"";b.innerHTML='<img src="'+m[0]+'" alt="">';b.onclick=function(){show(x,j)};th.appendChild(b)})}
 allCards.forEach(function(c){c.addEventListener("click",function(){var x=data[c.dataset.no];show(x,0);
- document.getElementById("mno").textContent=x.no;document.getElementById("mtitle").textContent=x.title;document.getElementById("msub").textContent=x.sub;document.getElementById("mdesc").textContent=x.desc;
+ document.getElementById("mno").textContent=x.no;document.getElementById("mtitle").textContent=x.title;document.getElementById("msub").textContent=x.sub;document.getElementById("mwhen").textContent=x.when?"開始 "+x.when:"";document.getElementById("mdesc").textContent=x.desc;
  var L=x.links||(x.link?[x.link]:[]);document.getElementById("mlink").innerHTML=L.map(function(l){return '<a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+' ↗</a>'}).join("");document.getElementById("mmedia").scrollTop=0;document.querySelector(".m-box").scrollTop=0;
  modal.hidden=false;document.body.style.overflow="hidden"})});
 function close(){modal.hidden=true;document.body.style.overflow=""}
