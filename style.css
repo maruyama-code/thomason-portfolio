@@ -238,3 +238,26 @@ figure img{display:block}
 .m-manga figure img{border:1px solid #333}
 .fx.pops figure{flex:0 1 calc((100% - 48px)/4)}
 @media (max-width:820px){.fx.pops figure{flex:1 1 calc(50% - 5px)}}
+
+/* r11 */
+.logo{display:flex;align-items:center;gap:12px}
+.logo img{height:38px;width:auto;display:block}
+.logo span{font-size:12px;letter-spacing:.24em;font-weight:700;border-left:1px solid var(--k);padding-left:12px;line-height:1.2}
+.g-logo{font-size:0;line-height:1}
+.g-img{display:block;width:100%;height:auto}
+.g-pf{display:block;margin-top:14px;font-weight:800;font-size:clamp(34px,5vw,52px);letter-spacing:-.03em;line-height:1}
+.f-brand{display:flex;align-items:center;gap:14px}
+.f-mark{height:44px;width:auto}
+.sel-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:56px 28px;padding:clamp(32px,4vw,64px) var(--pad) clamp(56px,7vw,112px);border-bottom:1px solid var(--k)}
+.sel-card{grid-column:span 2}
+.sel-card:nth-child(-n+2){grid-column:span 3}
+.sel-card .c-no{font-size:clamp(28px,3.4vw,48px);line-height:.9;letter-spacing:-.04em}
+.sel-card .c-title{font-size:clamp(17px,1.7vw,24px);font-weight:900}
+.sel-card .c-sub{font-size:13px}
+.sel-card .c-cat{font-size:11px}
+.sel-card .c-media{aspect-ratio:16/10}
+.m-desc{white-space:pre-line}
+#mlink a{margin-right:16px}
+.card{cursor:pointer}
+@media (max-width:820px){.sel-grid{grid-template-columns:1fr 1fr;gap:36px 14px}.sel-card,.sel-card:nth-child(-n+2){grid-column:span 1}.sel-card:first-child{grid-column:1/-1}.logo img{height:28px}.logo span{font-size:10px;padding-left:8px;letter-spacing:.14em}}
+@media (max-width:560px){.sel-grid{grid-template-columns:1fr}.sel-card:first-child{grid-column:auto}.f-mark{height:36px}}

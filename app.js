@@ -11,7 +11,7 @@ document.getElementById("gate-form").addEventListener("submit",async function(e)
  if(await sha(v)===HASH){sessionStorage.setItem(KEY,"1");err.textContent="";unlock();window.scrollTo(0,0)}else{err.textContent="パスワードが違います";}});
 document.getElementById("lock").onclick=lock;document.getElementById("lock2").onclick=lock;
 // filter
-var fb=document.querySelectorAll(".filters button"),cards=document.querySelectorAll(".card");
+var fb=document.querySelectorAll(".filters button"),cards=document.querySelectorAll(".grid .card"),allCards=document.querySelectorAll(".card");
 fb.forEach(function(b){b.addEventListener("click",function(){fb.forEach(function(x){x.classList.remove("on")});b.classList.add("on");var f=b.dataset.f;cards.forEach(function(c){c.hidden=!(f==="all"||c.dataset.cat===f)})})});
 // modal
 var modal=document.getElementById("modal"),data={};(window.INDEX||[]).forEach(function(x){data[x.no]=x});
@@ -21,9 +21,9 @@ function show(x,i){var mm=document.getElementById("mmedia");mm.className="m-medi
  else mm.innerHTML='<div class="ph"><span class="ph-k">IMAGE TO BE REPLACED</span><span class="ph-t">'+esc(x.ph)+'</span></div>';
  var th=document.getElementById("mthumbs");th.innerHTML="";
  if(x.imgs&&x.imgs.length>1)x.imgs.forEach(function(m,j){var b=document.createElement("button");b.className=j===i?"on":"";b.innerHTML='<img src="'+m[0]+'" alt="">';b.onclick=function(){show(x,j)};th.appendChild(b)})}
-cards.forEach(function(c){c.addEventListener("click",function(){var x=data[c.dataset.no];show(x,0);
+allCards.forEach(function(c){c.addEventListener("click",function(){var x=data[c.dataset.no];show(x,0);
  document.getElementById("mno").textContent=x.no;document.getElementById("mtitle").textContent=x.title;document.getElementById("msub").textContent=x.sub;document.getElementById("mdesc").textContent=x.desc;
- document.getElementById("mlink").innerHTML=x.link?'<a href="'+x.link[1]+'" target="_blank" rel="noopener">'+esc(x.link[0])+' ↗</a>':"";
+ var L=x.links||(x.link?[x.link]:[]);document.getElementById("mlink").innerHTML=L.map(function(l){return '<a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+' ↗</a>'}).join("");document.getElementById("mmedia").scrollTop=0;document.querySelector(".m-box").scrollTop=0;
  modal.hidden=false;document.body.style.overflow="hidden"})});
 function close(){modal.hidden=true;document.body.style.overflow=""}
 document.getElementById("mclose").onclick=close;modal.addEventListener("click",function(e){if(e.target===modal)close()});
